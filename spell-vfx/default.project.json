@@ -1,0 +1,18 @@
+{
+  "name": "SpellVFX",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "SpellVFX": {
+        "$path": "src/SpellVFX"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "SpellVFXPreview": {
+          "$path": "src/Preview/SpellVFXPreview.client.lua"
+        }
+      }
+    }
+  }
+}
