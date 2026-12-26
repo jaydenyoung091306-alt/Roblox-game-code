@@ -105,7 +105,7 @@ function Spell.build(ctx)
 	local twist = 0
 	local function poseCage(rise, lock, vis)
 		local pp = polyPts()
-		local Hh = math.max(ctx.cy + ctx.h * 0.55 + 0.7, R() * 1.2)
+		local Hh = math.max(ctx.cy + ctx.h * 0.55 + 1.3, R() * 1.4)
 		for _, pl in ipairs(pillars) do
 			local k = Ease.outBack(Ease.sub(rise, pl.at, pl.at + 0.08))
 			local base = pp[pl.idx]
@@ -115,7 +115,7 @@ function Spell.build(ctx)
 			-- Local -Z points inward, so a negative X rotation leans the pillar in.
 			local cf = ctx.look(base, inward) * CFrame.Angles(-lean, twist, 0)
 			local hgt = Hh * pl.hFrac * (0.9 + 0.1 * math.sin(pl.idx * 2.3)) * k
-			pl.cr:pose(cf, hgt, 0.55 + 0.15 * (pl.front and 0 or 1), vis * Ease.sub(k, 0, 0.15), -0.35 * lock)
+			pl.cr:pose(cf, hgt, math.clamp(R() * 0.3, 0.55, 1.6) * (pl.front and 0.8 or 1), vis * Ease.sub(k, 0, 0.15), -0.35 * lock)
 			pl.base = base
 			pl.top = cf:PointToWorldSpace(Vector3.new(0, hgt, 0))
 		end
@@ -141,7 +141,7 @@ function Spell.build(ctx)
 	end)
 
 	local function capPose(drop, vis)
-		local Hh = math.max(ctx.cy + ctx.h * 0.55 + 0.7, R() * 1.2)
+		local Hh = math.max(ctx.cy + ctx.h * 0.55 + 1.3, R() * 1.4)
 		local y = Hh * 0.98 + 1.5 * (1 - drop)
 		cap:pose(ctx:tcf(CFrame.new(0, y, 0)), 0.9, 0.7, vis)
 		return y
@@ -153,7 +153,7 @@ function Spell.build(ctx)
 
 	local glint = ctx:part("Block", pal.edge, { material = "neon" })
 	local function drawFractures(f, vis)
-		local Hh = math.max(ctx.cy + ctx.h * 0.55 + 0.7, R() * 1.2)
+		local Hh = math.max(ctx.cy + ctx.h * 0.55 + 1.3, R() * 1.4)
 		local capPos = ctx:tp(0, Hh, 0)
 		for i, fr in ipairs(fractures) do
 			local pl = pillars[i]

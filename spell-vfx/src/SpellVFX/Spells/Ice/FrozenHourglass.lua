@@ -79,6 +79,24 @@ function Spell.build(ctx)
 
 	-- Snow grains streaming up through the waist (behind the creature) and the frozen bridge.
 	local grains = ctx:parts(GRAINS, "Block", pal.edge, { material = "neon" })
+	-- Hourglass frame: three posts between the rims at the rear and sides (front stays clear),
+	-- plus flat plates capping each cone, so the silhouette reads as an hourglass.
+	local POST_ANGLES = { -math.pi / 2, math.pi / 2 + math.rad(150), math.pi / 2 - math.rad(150) }
+	local posts = ctx:parts(3, "Cylinder", pal.dark, { material = "ice" })
+	local plates = ctx:parts(2, "Cylinder", pal.body, { material = "ice", transparency = 0.15 })
+	local function poseFrame(vis)
+		local R, top, upTip = bracket()
+		local topY = ctx.T:PointToObjectSpace(upTip).Y
+		for i, pp in ipairs(posts) do
+			local a = POST_ANGLES[i]
+			local x, z = math.cos(a) * R * 1.12, math.sin(a) * R * 1.12
+			ctx:seg(pp, ctx:tp(x, 0.05, z), ctx:tp(x, topY, z), 0.16, 0.16)
+			ctx:show(pp, vis)
+		end
+		ctx:place(plates[1], ctx:tcf(CFrame.new(0, topY + 0.06, 0) * CFrame.Angles(0, 0, math.pi / 2)), Vector3.new(0.12, R * 2.4, R * 2.4))
+		ctx:place(plates[2], ctx:tcf(CFrame.new(0, 0.06, 0) * CFrame.Angles(0, 0, math.pi / 2)), Vector3.new(0.12, R * 2.4, R * 2.4))
+		ctx:showAll(plates, vis)
+	end
 	local bridge = ctx:part("Block", pal.glow, { material = "ice", transparency = 0.15 })
 	local bridgeEdge = ctx:part("Block", pal.edge, { material = "neon" })
 	local function waist()
@@ -87,11 +105,13 @@ function Spell.build(ctx)
 		local upRim = ctx:tp(0, top, -R * 0.92)
 		return lowRim, upRim
 	end
+	local frameVis = 0
 	local function poseHold(flow, freeze, vis, reverse)
 		local R, _, upTip, lowTip = bracket()
 		local up = Vector3.new(0, 1, 0)
 		poseCone(upper, upTip, -up, R * 0.9, R, vis, spin)
 		poseCone(lower, lowTip, up, math.max(ctx.cy * 0.7, 0.4), R, vis, -spin)
+		poseFrame(vis * frameVis)
 		local a, b = waist()
 		for i, gr in ipairs(grains) do
 			local u = ((i - 1) / GRAINS + flow) % 1
@@ -114,6 +134,7 @@ function Spell.build(ctx)
 	local flow = 0
 	ctx.main:span(P.TOUCH, P.CONTACT, function(_, a)
 		flow += 0.02
+		frameVis = Ease.sub(a, 0, 0.6)
 		poseHold(flow, 0, 1, false)
 	end)
 	ctx.main:at(P.CONTACT, function()
@@ -121,6 +142,7 @@ function Spell.build(ctx)
 	end)
 	ctx.main:span(P.CONTACT, P.SETTLE, function(e)
 		flow += 0.03
+		frameVis = 1
 		poseHold(flow, e * 0.9, 1, false)
 	end, "outExpo")
 

@@ -60,7 +60,8 @@ function Spell.build(ctx)
 		local hinge = ctx:tcf(yaw * CFrame.new(0, 0.06, -Rr))
 		local h = Ease.lerp(len, wallH, flip)
 		-- Flat: the arm extends inward from the hinge along +Z (toward the center).
-		local cf = hinge * CFrame.Angles(flip * math.pi / 2, 0, 0) * CFrame.new(0, 0, h / 2)
+		-- A negative X rotation carries +Z (inward) up toward +Y.
+		local cf = hinge * CFrame.Angles(-flip * math.pi / 2, 0, 0) * CFrame.new(0, 0, h / 2)
 		ctx:place(c.arm, cf, Vector3.new(w * (1 - 0.6 * (1 - flip)), 0.12, h))
 		ctx:place(c.edge, cf * CFrame.new(0, 0.08, 0), Vector3.new(0.05, 0.05, h))
 		ctx:show(c.arm, vis)

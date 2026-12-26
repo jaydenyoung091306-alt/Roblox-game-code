@@ -35,7 +35,7 @@ function Spell.build(ctx)
 		local d = 1 + math.sin(t) ^ 2
 		local x = R * 1.25 * math.cos(t) / d
 		local z = R * 1.25 * math.sin(t) * math.cos(t) / d
-		return Vector3.new(x * 1.0, 0, z * 1.8)
+		return Vector3.new(x * 1.05, 0, z * 1.4)
 	end
 	-- Shift the eight so its crossover sits in front of the creature and each lobe holds a side.
 	local function trackPt(u, scale, rise, lobeFold)
@@ -111,7 +111,7 @@ function Spell.build(ctx)
 	-- Contact: the tracks rise as folded ribbons and buckle together over the creature.
 	local function ribbons(fold, vis, wobble)
 		local strong = ctx.tier >= 2 and 1.1 or 1
-		local f = math.rad(78) * fold * strong + (wobble or 0)
+		local f = math.rad(62) * fold * strong + (wobble or 0)
 		track:draw(trackPoints(1, f), 1, vis, function()
 			return 0.18 + 0.25 * fold
 		end)
@@ -145,7 +145,7 @@ function Spell.build(ctx)
 		local glint = ctx:part("Ball", pal.edge, { material = "neon" })
 		tr:span(0, 0.4, function(e)
 			ribbons(0.9 + 0.1 * e, 1)
-			local top = trackPt(0.25, 1, 0, math.rad(78))
+			local top = trackPt(0.25, 1, 0, math.rad(62))
 			ctx:place(glint, CFrame.new(top + Vector3.new(0, 0.2, 0)), Vector3.new(0.3, 0.3, 0.3) * Ease.outBack(e))
 			ctx:show(glint, e)
 		end, "snap")

@@ -89,7 +89,8 @@ function Spell.build(ctx)
 	local rim = ctx:poly(PETALS * 2 + 1, pal.edge, 0.09)
 	local function windowFrame()
 		local _, Lz, Hh = dims()
-		return ctx:tcf(CFrame.new(0, Hh * 0.62, -Lz * 1.05))
+		local Rw = Hh * 0.28
+		return ctx:tcf(CFrame.new(0, math.max(Hh * 0.62, ctx.cy + ctx.h * 0.5 + Rw * 0.75), -Lz * 1.05))
 	end
 	local function poseWindow(build, vis, spin)
 		local _, _, Hh = dims()

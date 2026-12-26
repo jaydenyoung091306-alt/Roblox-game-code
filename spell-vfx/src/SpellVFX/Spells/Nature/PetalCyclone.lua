@@ -95,11 +95,12 @@ function Spell.build(ctx)
 			local ang = (i - 0.5) / N * math.pi * 2 + math.pi / 2
 			local pair = math.floor((i - 1) / 2) % 2 -- alternating pairs fold at different times
 			local f = Ease.outBack(Ease.sub(fold, pair * 0.3, 0.7 + pair * 0.3))
-			local L = math.max(ctx.cy + ctx.h * 0.4, 1.2) * 0.9
+			local front = math.max(0, math.sin(ang)) ^ 3 -- 1 at the front (toward the caster)
+			local L = math.max(ctx.cy + ctx.h * 0.4, 1.2) * 0.9 * (1 - 0.55 * front)
 			local base = ctx:tcf(CFrame.Angles(0, -ang - math.pi / 2, 0) * CFrame.new(0, 0.1, -R * 1.02))
 			-- Local -Z points outward, so a negative tilt lays the petal flat outward and a small
 			-- positive tilt stands it upright leaning in over the creature.
-			local tilt = Ease.lerp(math.rad(-85), math.rad(10 + (breathe or 0)), f)
+			local tilt = Ease.lerp(math.rad(-85), math.rad(10 + (breathe or 0)) - front * math.rad(35), f)
 			local cfp = base * CFrame.Angles(tilt, 0, 0) * CFrame.new(0, L / 2, 0)
 			local funnelCf = pt.part.CFrame
 			ctx:place(pt.part, funnelCf:Lerp(cfp, flat), Vector3.new(Ease.lerp(0.5, 2 * math.pi * R / N * 1.15, flat), L, 0.08))
